@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untukmu, Cinta ✨</title>
+  <style>
+    :root{
+      --bg1:#ff9aa2; --bg2:#fec3a6; --ink:#2b2b2b; --rose:#ff4d6d; --soft:#fff6f8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height:1.75;
+      color:#222;
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(255,255,255,.6), transparent 60%),
+        linear-gradient(120deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Header / Hero */
+    header{
+      min-height: 100dvh;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:64px 24px; position:relative;
+      color:#fff;
+    }
+    header h1{
+      font-size: clamp(32px, 6vw, 64px);
+      margin:0 0 12px; letter-spacing:.5px; text-shadow:0 8px 24px rgba(0,0,0,.25);
+    }
+    header p.lead{
+      font-size: clamp(16px, 2.5vw, 22px);
+      max-width: 900px; margin: 0 auto 24px; opacity:.95
+    }
+    /* Typewriter effect */
+    .type{
+      display:inline-block; border-right:3px solid rgba(255,255,255,.85);
+      white-space:nowrap; overflow:hidden;
+      animation: caret .9s step-end infinite;
+    }
+    @keyframes caret { 50%{ border-color: transparent } }
+
+    .cta{
+      display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;
+    }
+    button{
+      appearance:none; border:none; border-radius:999px; padding:12px 18px;
+      background:#fff; color:#d6295a; font-weight:600; cursor:pointer;
+      box-shadow:0 10px 24px rgba(0,0,0,.15);
+      transition: transform .1s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    }
+    button:hover{ transform: translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.18) }
+    button.secondary{ background: rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.6) }
+
+    /* Floating hearts */
+    .heart{
+      position: fixed; bottom:-40px; font-size:18px; opacity:.75; pointer-events:none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.2));
+      animation: rise linear forwards;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) translateX(0) rotate(0deg); opacity:.9;}
+      to   { transform: translateY(-110vh) translateX(var(--drift)) rotate(40deg); opacity:0;}
+    }
+
+    main{
+      background: #fff;
+      clip-path: ellipse(140% 100% at 50% 0%);
+      margin-top:-80px; padding: 48px 20px 96px; position:relative;
+    }
+    .letter{
+      max-width: 900px; margin: 0 auto; background: var(--soft);
+      border: 1px solid #ffd6e0; border-radius: 24px;
+      padding: clamp(18px, 3vw, 36px);
+      box-shadow: 0 20px 40px rgba(255,77,109,.15);
+    }
+    .letter h2{
+      margin:0 0 12px; color:#d6295a; letter-spacing:.4px;
+      font-size: clamp(22px, 3.5vw, 30px);
+    }
+    .meta{
+      display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      color:#a12a4a; font-size:14px; opacity:.9; margin-bottom:12px;
+    }
+    .divider{
+      height:1px; background:linear-gradient(90deg, transparent, #ffc0cb, transparent);
+      margin:16px 0 24px;
+    }
+    .letter p{
+      margin: 0 0 16px; color: var(--ink);
+      text-align: justify;
+    }
+    .sig{
+      margin-top:24px; text-align:right; color:#a12a4a; font-weight:600;
+    }
+
+    footer{
+      text-align:center; color:#fff; padding: 24px; opacity:.9
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background: rgba(0,0,0,.45); z-index: 99; padding: 24px;
+    }
+    .modal[open]{ display:flex }
+    .modal .card{
+      max-width:720px; width:100%; background:#fff; border-radius:20px; padding:24px;
+      box-shadow:0 24px 60px rgba(0,0,0,.25);
+    }
+    .modal h3{ margin:0 0 12px; color:#d6295a }
+    .modal ul{ margin:0; padding-left:18px }
+    .close{
+      float:right; background:#ffe6ec; color:#a12a4a; margin-top:-8px;
+    }
+
+    /* Print tweaks */
+    @media print{
+      header, .cta, .modal, .floating-credits { display:none !important }
+      main{ margin:0; padding:0}
+      .letter{ box-shadow:none; border:none; background:#fff }
+    }
+
+    /* tiny helper bubble */
+    .floating-credits{
+      position: fixed; right:12px; bottom:12px; font-size:12px; color:#fff; opacity:.7
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 class="type" id="type"></h1>
+      <p class="lead">
+        Gulir perlahan… ada sepucuk surat hati untukmu. Semoga setiap kata
+        menemukan rumahnya di senyummu malam ini. ✨
+      </p>
+      <div class="cta">
+        <button onclick="openReasons()">Alasan Aku Mencintaimu</button>
+        <button class="secondary" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="letter" id="surat">
+      <div class="meta">
+        <span id="tanggal"></span>
+        <span id="tujuan"></span>
+      </div>
+      <center>
+      <h1>HALAMAN INI SPESIAL UNTUK LISA🥰🥰</h1>
+      <img src="12.jpg" alt="" width="400px" height="400px">
+      <h2>Kepada yang Mengajariku Arti Pulang,</h2>
+      <div class="divider"></div>
+      </center>
+
+      <!-- TEKS ROMANTIS PANJANG – silakan edit sesuai hatimu -->
+      <p>
+        Sejak semesta mempertemukan kita, hal-hal kecil menjadi berarti:
+        langkah yang tadinya biasa, kini seperti tarian; udara yang semula
+        hening, kini berbisik pelan menyebut namamu. Aku tak pernah meminta
+        apa-apa dari waktu, namun ia berbaik hati menghadirkanmu, lengkap
+        dengan tawa yang menenangkan dan tatap yang membuatku ingin menjadi
+        manusia yang lebih baik setiap hari.
+      </p>
+      <p>
+        Aku mencintaimu dengan cara yang sederhana: memastikan kabarmu
+        didengar, mendoakan lelahmu reda, mengingatkan untuk makan tepat waktu,
+        dan berdiri di sisimu saat dunia terasa berat. Kau tidak perlu
+        menjadi siapa pun selain dirimu sendiri; di mataku, ketidaksempurnaanmu
+        justru adalah peta—yang menuntunku mengenal sudut-sudut hatimu, satu
+        per satu, tanpa tergesa.
+      </p>
+      <p>
+        Jika suatu hari nanti ada ragu, peganglah tanganku. Kita tidak
+        dijanjikan jalan tanpa hujan, tetapi aku berjanji menjadi payungmu
+        ketika awan datang. Kita mungkin tidak selalu menang, namun kita bisa
+        selalu pulang—pulang pada percakapan jujur, pelukan yang memeluk
+        kesalahan, dan tawa yang menumbuhkan harapan baru.
+      </p>
+      <p>
+        Aku ingin menua bersamamu dalam hal-hal paling sehari-hari: berbagi
+        sendok di warung langganan, saling mengingatkan untuk membawa jas hujan,
+        menukar cerita tentang rasa takut dan rencana kecil; merapikan mimpi
+        yang tercecer di meja makan, lalu menulis satu per satu rencana
+        sederhana: menanam bunga di halaman, mengunjungi pantai yang kamu suka,
+        dan berlatih memaafkan diri sendiri.
+      </p>
+      <p>
+        Terima kasih sudah percaya pada kita. Terima kasih untuk sabarmu saat aku
+        sulit mengurai kata, untuk semangatmu ketika jalanku lambat, untuk
+        caramu memeluk pelan, seolah berkata: “Tidak apa-apa, kita belajar
+        pelan-pelan, ya.” Kau membuatku mengerti bahwa cinta bukan tentang
+        memiliki jawaban paling cepat, melainkan keberanian untuk tinggal dan
+        bertumbuh—meski pelan, asalkan bersama.
+      </p>
+      <p>
+        Bila kelak dunia menuntut jawaban singkat, izinkan aku tetap memilih
+        kalimat panjang: bahwa mencintaimu bukan keputusan satu hari, melainkan
+        pilihan yang kuperbarui setiap pagi. Aku memilihmu saat mentari
+        muncul, saat senja menua, saat malam mengajarkan sunyi; aku memilihmu
+        dalam riuh dan dalam diam—di setiap jeda napas yang menyebut “kita”.
+      </p>
+      <p>
+        Dan jika aku boleh meminta pada langit: lindungilah ia yang kusayang,
+        lapangkan jalannya, sehatkan raganya, lapisi hatinya dengan tenang, dan
+        jadikan rumahku tempat ia selalu diterima—tanpa syarat, tanpa syarat,
+        tanpa syarat.
+      </p>
+      <p class="sig">
+        Dengan seluruh yang kupunya,<br/>
+        <span id="dari">Aku</span>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    Dibuat dengan cinta. Semoga membuatnya tersenyum hari ini. 💖
+  </footer>
+
+  <!-- Modal alasan cinta -->
+  <dialog class="modal" id="modal">
+    <div class="card">
+      <button class="close" onclick="closeReasons()">Tutup</button>
+      <h3>Beberapa alasan aku jatuh cinta padamu</h3>
+      <ul>
+        <li>Kau mendengarkan bukan untuk menjawab, tapi untuk memahami.</li>
+        <li>Kesederhanaanmu membuat hal biasa terasa istimewa.</li>
+        <li>Kau mengingatkan bahwa pulang adalah rasa, bukan alamat.</li>
+        <li>Kau mengajarkan sabar tanpa menggurui.</li>
+        <li>Denganmu, aku berani merencanakan masa depan.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="floating-credits">Tekan “Cetak / Simpan PDF” untuk menyimpan surat ini.</div>
+
+  <script>
+    // ====== Ubah nama pacarmu di sini ======
+    const NAMA = "Sayangku";
+    const DARI = "Aku yang selalu memilihmu";
+
+    // Typewriter intro
+    const titleText = `Untuk ${NAMA} — tempat aku belajar pulang`;
+    const typeEl = document.getElementById('type');
+    let i = 0;
+    (function typeLoop(){
+      if(i <= titleText.length){
+        typeEl.textContent = titleText.slice(0, i++);
+        requestAnimationFrame(()=>setTimeout(typeLoop, 50));
+      }
+    })();
+
+    // Meta info
+    const months = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const d = new Date();
+    document.getElementById('tanggal').textContent =
+      `Ditulis pada ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    document.getElementById('tujuan').textContent = `Untuk: ${NAMA}`;
+    document.getElementById('dari').textContent = DARI;
+
+    // Modal controls
+    const modal = document.getElementById('modal');
+    function openReasons(){ modal.setAttribute('open',''); }
+    function closeReasons(){ modal.removeAttribute('open'); }
+    window.openReasons = openReasons; window.closeReasons = closeReasons;
+
+    // Floating hearts generator
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = Math.random() > .85 ? '💘' : (Math.random()>.5 ? '💖' : '❤️');
+      const left = Math.random()*100;
+      const size = 14 + Math.random()*18;
+      const dur = 6 + Math.random()*6;
+      const drift = (Math.random()*120 - 60) + 'px';
+      h.style.left = left + 'vw';
+      h.style.fontSize = size + 'px';
+      h.style.animationDuration = dur + 's';
+      h.style.setProperty('--drift', drift);
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), dur*1000);
+    }
+    setInterval(spawnHeart, 500);
+
+    // Optional: salin teks ke clipboard (tekan Ctrl/Cmd+C di dalam surat)
+    document.getElementById('surat').addEventListener('keydown', e=>{
+      if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='c'){
+        navigator.clipboard?.writeText(document.getElementById('surat').innerText);
+      }
+    });
+  </script>
+</body>
+</html>
